@@ -72,14 +72,15 @@ const KONTAKTE={
   it:['IT-Hotline oder IT-Bereitschaft','it-hotline@albertinen.de'],
   ds:['Datenschutz','datenschutz@immanuelalbertinen.de'],
   mp:['Beauftragte:r für Medizinproduktesicherheit',''],
-  technik:['dienst','Haustechnik']
+  ki:['KI-Board','ki-board@immanuelalbertinen.de'],
+  technik:['Haustechnik','']
 };
 
 /* ---------- Szenarien ----------
    fest: vorbelegte Antworten, fragen: was noch gefragt wird (Nummern wie im Meldecheck) */
 const GRUPPEN=[
  {id:'falsch',t:'Daten sind bei den Falschen gelandet',s:'Fehlversand, falsche Akte, Auskunft, Foto im Netz'},
- {id:'weg',t:'Etwas ist weg oder zerstört',s:'Gerät, Unterlagen, Daten'},
+ {id:'weg',t:'Etwas ist weg oder zerstört',s:'Gerät, Unterlagen, Heilberufsausweis, Daten'},
  {id:'tech',t:'Computer, Mail oder Internet',s:'Ausfall, verdächtige Mail, Angriff, KI-Tool'},
  {id:'haus',t:'Medizingerät oder Gebäude',s:'Fehlfunktion, Strom, Wasser, Brand, Einbruch'}
 ];
@@ -99,6 +100,9 @@ const SZ=[
   tun:['Link und Bildschirmfoto sichern','Um Löschung bitten','Den Beitrag nicht kommentieren oder teilen']},
  {id:'verlust',g:'weg',t:'Gerät oder Unterlagen verloren oder gestohlen',s:'Laptop, Handy, USB-Stick, Akte, Übergabezettel',k:['dienst','it','ds'],fest:{...DS},fragen:['C1','C2','C5','C3','C4'],
   tun:['Gerät durch die IT sperren lassen','Letzten bekannten Ort und Zeitpunkt notieren','Bei Diebstahl die Leitung informieren, sie klärt die Anzeige']},
+ {id:'ehba',g:'weg',t:'Heilberufsausweis (eHBA) verloren oder gestohlen',s:'Elektronischer Arztausweis oder Pflegeausweis',k:['dienst','it'],fest:{...DS,C1:'nein'},fragen:[],
+  extra:[['Ausweis sperren','sofort','Übernimmt die Inhaberin oder der Inhaber selbst, über die Sperrhotline oder das Portal des Kartenanbieters.']],
+  tun:['Ausweis sofort beim Kartenanbieter sperren lassen','Letzten bekannten Ort und Zeitpunkt notieren','Ersatzausweis beantragen']},
  {id:'entsorgung',g:'weg',t:'Unterlagen falsch entsorgt',s:'Patientendaten im Hausmüll oder Container',k:['dienst','ds'],fest:{...DS,C4:'nein'},fragen:['C1','C2','C3','C5'],
   tun:['Unterlagen sichern, wenn das gefahrlos geht','Fundort notieren oder fotografieren','Container bis zur Klärung nicht leeren lassen']},
  {id:'verfuegbarkeit',g:'weg',t:'Daten gelöscht oder nicht mehr auffindbar',s:'Versehentlich gelöscht, Archivschaden',k:['dienst','it','ds'],fest:{A2:'ja',A3:'nein'},fragen:['C4','B1','B2','B3','C1','C2','C3','C5'],
@@ -111,6 +115,8 @@ const SZ=[
   tun:['Adresse der Seite und Uhrzeit notieren','Bildschirmfoto sichern','Nicht weiter ausprobieren, was noch sichtbar ist']},
  {id:'ki',g:'tech',t:'Daten in ein nicht freigegebenes KI-Tool eingegeben',s:'Zum Beispiel Arztbrief in einen freien Chatbot kopiert',k:['dienst','ds'],fest:{...DS,C3:'ja',C4:'nein',C5:'nein'},fragen:['C1k','C2'],
   tun:['Keine weiteren Daten eingeben','Name des Tools und Zeitpunkt notieren','Chatverlauf erst nach Rücksprache mit dem Datenschutz löschen']},
+ {id:'kierg',g:'tech',t:'KI-Tool liefert ein falsches oder gefährliches Ergebnis',s:'Falsche Auswertung, erfundene Angaben, riskante Empfehlung',k:['dienst','ki','mp'],fest:{...DS,C1:'nein',D2:'ja'},fragen:['D1k','D3'],
+  tun:['Ergebnis nicht verwenden, zuerst die Versorgung sichern','Bereits getroffene Entscheidungen fachlich prüfen lassen','Name des Tools, Zeitpunkt und fehlerhaftes Ergebnis notieren']},
  {id:'av',g:'tech',t:'Dienstleister meldet einen Vorfall',s:'Softwareanbieter, Labor, Abrechnung oder Hosting',k:['dienst','it','ds'],fest:{A2:'ja',A3:'nein'},fragen:['B1','B2','B3','C1','C2','C3','C4','C5'],
   tun:['Nachricht des Dienstleisters sofort weitergeben','Ansprechperson und Rückrufnummer notieren','Zeitpunkt festhalten, zu dem die Nachricht ankam']},
  {id:'mp',g:'haus',t:'Medizingerät funktioniert nicht richtig',s:'Auch medizinische Software',k:['dienst','mp'],fest:{...DS,C1:'nein',D1:'ja'},fragen:['D2','D3'],
@@ -118,7 +124,8 @@ const SZ=[
  {id:'phys',g:'haus',t:'Strom, Wasser, Brand oder Einbruch',s:'Auch Ausfall von Heizung, Kühlung oder Medizingasen',k:['dienst','technik','it'],fest:{A3:'ja'},fragen:['B1','A2','B2','B3','C1','C2','C3','C4','C5'],
   tun:['Bei Gefahr zuerst Notruf und Alarmplan','Menschen in Sicherheit bringen','Bereich absperren und nichts verändern, sobald alle sicher sind']},
  {id:'sonst',g:'',t:'Etwas anderes oder ich bin nicht sicher',s:'',k:['dienst','it','ds'],fest:{},fragen:['A2','A3','B1','B2','B3','C1','C2','C3','C4','C5','D1','D2','D3'],
-  tun:['Notieren, was aufgefallen ist und wann','Nichts löschen und nichts wegwerfen','Lieber einmal zu viel melden als zu wenig']}
+  tun:['Notieren, was aufgefallen ist und wann','Nichts löschen und nichts wegwerfen','Lieber einmal zu viel melden als zu wenig'],
+  extra:[['CIRS','nach der akuten Versorgung','Wenn Patient:innen gefährdet waren, ohne dass IT, Daten oder ein Gerät beteiligt sind.']]}
 ];
 
 /* ---------- Fragen ---------- */
@@ -139,6 +146,7 @@ const FR={
  C4:['Fehlen Daten oder sind sie falsch, sodass die Behandlung leidet?',''],
  C5:['Ist sicher, dass niemand die Daten nutzen kann?','Zum Beispiel weil das Gerät verschlüsselt ist oder die Daten nachweislich zurück sind.'],
  D1:['Ist ein Medizingerät oder medizinische Software beteiligt?',''],
+ D1k:['Ist das KI-Tool ein Medizinprodukt?','Zum Beispiel KI zur Auswertung von Röntgen-, CT- oder MRT-Bildern. Freie Chatbots sind keines.'],
  D2:['Lag eine Fehlfunktion, ein Bedienproblem oder eine falsche Anzeige vor?',''],
  D3:['Ist jemand schwer zu Schaden gekommen oder hätte das passieren können?','Ja, wenn es sich nicht ausschließen lässt.']
 };
@@ -230,7 +238,7 @@ function sZeit(){
 }
 function sFrage(){
   const q=st.sz.fragen[st.i], done=st.i, rest=offeneFragen().length, antw=v=>()=>{verlauf.push(kopie(st));st=kopie(st);st.a[basis(q)]=v;st.i++;weiter();zeige();};
-  app.append(el('div',{class:'bar','aria-hidden':'true'},el('i',{style:'width:'+Math.round((done+.5)/(done+rest)*100)+'%'})),
+  dazu(el('div',{class:'bar','aria-hidden':'true'},el('i',{style:'width:'+Math.round((done+.5)/(done+rest)*100)+'%'})),
    el('h1',{},FR[q][0]),FR[q][1]?el('p',{class:'sub'},FR[q][1]):null,
    el('div',{class:'antw'},[['Ja','ja'],['Nein','nein'],['Weiß nicht','unsicher']].map(([t,v])=>el('button',{class:'wahl',type:'button',on:antw(v)},t))));
 }
@@ -243,9 +251,16 @@ function meldungen(r){
   if(r.risiko==='prüfen') m.push(['Datenschutzaufsicht: wird geprüft','spätestens bis '+zeitText(plusH(st.zeit,72)),'Der Datenschutz klärt, ob Daten von Personen betroffen sind.']);
   return m;
 }
+/* Zusätzliche Hinweise, die keine gesetzliche Meldung sind */
+function ausserdem(){
+  const x=(st.sz.extra||[]).slice();
+  if(['verlust','ehba'].includes(st.sz.id)||wert(st.a,'A3')==='ja'||wert(st.a,'B2')==='ja')
+    x.push(['Anzeige bei der Polizei','bei Diebstahl, Einbruch, Erpressung oder Angriff','Klärt die Leitung. Spuren bitte nicht verändern.']);
+  return x;
+}
 function uebergabe(r,m){
   const z=['Vorfall: '+st.sz.t,'Aufgefallen am: '+zeitText(st.zeit),'Was ist passiert: ','Bereich: ','Betroffene Personen (Anzahl, keine Namen): ','Rückruf an: ','',
-   'Voraussichtliche Meldungen: '+(m.length?m.map(x=>x[0]+' ('+x[1]+')').join(', '):'keine, bitte prüfen'),'',
+   'Voraussichtliche Meldungen: '+(m.length?m.map(x=>x[0]+' ('+x[1]+')').join(', '):'keine, bitte prüfen'),...(ausserdem().length?['Außerdem: '+ausserdem().map(x=>x[0]+' ('+x[1]+')').join(', ')]:[]),'',
    'Für den Meldecheck: '];
   const c=['A2','A3','B1','B2','B3','C1','C2','C3','C4','C5','D1','D2','D3'].filter(k=>st.a[k]).map(k=>k+' '+(st.a[k]==='unsicher'?(k==='C1'?'unsicher':wert(st.a,k)+' (unsicher)'):st.a[k]));
   z[z.length-1]+=c.join(', ');
@@ -253,16 +268,18 @@ function uebergabe(r,m){
   if(r.bbk) z.push('Physischer Vorfall mit Wirkung auf die Versorgung: KRITIS-Dachgesetz prüfen');
   return z.join('\n');
 }
+function dazu(...k){k.flat(3).forEach(c=>c!=null&&app.append(c));}
 function sErgebnis(){
   const r=regeln(st.a), m=meldungen(r), txt=uebergabe(r,m);
   const info=el('span',{role:'status'});
   const kopieren=async()=>{try{await navigator.clipboard.writeText(txt);info.textContent='Kopiert.';}catch(e){const g=getSelection(),b=document.createRange();b.selectNodeContents(pre);g.removeAllRanges();g.addRange(b);info.textContent='Text ist markiert, bitte mit Strg+C kopieren.';}};
   const pre=el('pre',{},txt);
-  app.append(el('h1',{},'Ja, bitte jetzt intern melden'),el('p',{class:'sub'},st.sz.t+', aufgefallen am '+zeitText(st.zeit)),
+  dazu(el('h1',{},'Ja, bitte jetzt intern melden'),el('p',{class:'sub'},st.sz.t+', aufgefallen am '+zeitText(st.zeit)),
    el('div',{class:'kasten jetzt'},kontaktBox(st.sz)),
    el('h2',{},'Meldungen nach außen'),
    el('div',{class:'kasten'},m.length?m.map(x=>el('div',{class:'meld'},el('b',{},x[0]),el('span',{class:'frist'},x[1]),el('div',{class:'sub'},x[2]))):
      el('p',{style:'margin:0'},'Voraussichtlich keine. Das bestätigen die Ansprechpersonen, deshalb bitte trotzdem intern melden.')),
+   ausserdem().length?[el('h2',{},'Außerdem'),el('div',{class:'kasten'},ausserdem().map(x=>el('div',{class:'meld'},el('b',{},x[0]),el('span',{class:'frist'},x[1]),el('div',{class:'sub'},x[2]))))]:null,
    m.length?el('p',{class:'sub',style:'margin-top:12px'},'Das ist eine erste Einschätzung. Sie müssen nichts selbst nach außen melden.'):null,
    el('h2',{},'Angaben für die Meldung'),el('div',{class:'kasten'},pre),
    el('div',{class:'reihe',style:'align-items:center'},el('button',{class:'haupt',type:'button',on:kopieren},'Text kopieren'),
