@@ -69,7 +69,7 @@ footer{max-width:760px;margin:0 auto;padding:0 20px 32px;color:var(--sub);font-s
 const KONTAKTE={
   dienst:['Vorgesetzte oder diensthabende Leitung',''],
   team:['Behandlungsteam, damit niemand falsch behandelt wird',''],
-  it:['IT-Hotline oder IT-Bereitschaft',''],
+  it:['IT-Hotline oder IT-Bereitschaft','it-hotline@albertinen.de'],
   ds:['Datenschutz','datenschutz@immanuelalbertinen.de'],
   mp:['Beauftragte:r für Medizinproduktesicherheit',''],
   technik:['dienst','Haustechnik']
@@ -131,7 +131,7 @@ const FR={
  B3:['Könnte ein hoher Schaden entstanden sein?','Zum Beispiel ein schwer verletzter Mensch, sehr hohe Kosten oder erheblicher Schaden für Dritte.'],
  C1:['Geht es um Daten von Personen?','Patient:innen, Angehörige oder Mitarbeitende.'],
  C1p:['Kommt man mit dem Konto an Daten von Personen?','Schon ein normales Dienstpostfach zählt.'],
- C1k:['dienst'],
+ C1k:['Ließ sich aus der Eingabe eine Person erkennen?','Name, Geburtsdatum, Fallnummer oder eine Kombination von Angaben.'],
  C2:['Sind Gesundheitsdaten oder ähnlich vertrauliche Daten dabei?','Diagnosen, Befunde, Medikation, Sozialdaten. Schon der Aufenthalt im Krankenhaus zählt.'],
  C3:['Können Unbefugte die Daten gesehen oder bekommen haben?','Ja, wenn es sich nicht ausschließen lässt.'],
  C3f:['Ist die Sendung bei jemandem ohne Schweigepflicht gelandet?','Bekannte Praxis, Klinik oder Apotheke: Nein. Privatperson, Firma oder unbekannt: Ja.'],
@@ -236,7 +236,7 @@ function sFrage(){
 }
 function meldungen(r){
   const m=[];
-  if(r.bsi) m.push(['Bundesamt für Sicherheit in der Informationstechnik (BSI)','Erste Meldung bis '+zeitText(plusH(st.zeit,24)),'Übernehmen Meldekoordination, IT und Geschäftsführung.']);
+  if(r.bsi) m.push(['Bundesamt für Sicherheit in der Informationstechnik (BSI)','Erste Meldung bis '+zeitText(plusH(st.zeit,24)),'Übernimmt die oder der Informationssicherheitsbeauftragte (ISB).']);
   if(r.bfarm) m.push(['Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM)','unverzüglich','Übernimmt die oder der Beauftragte für Medizinproduktesicherheit.']);
   if(r.aufsicht) m.push(['Hamburgische Datenschutzaufsicht','bis '+zeitText(plusH(st.zeit,72)),'Übernimmt der Datenschutz.']);
   if(r.betroffene) m.push(['Betroffene Personen','unverzüglich','Entscheidet und übernimmt der Datenschutz. Bitte nicht selbst informieren.']);
